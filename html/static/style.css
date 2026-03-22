@@ -1,0 +1,348 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  height: 100%;
+  background-color: #f0f2f5;
+  font-family: "Roboto", sans-serif;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  width: 100%;
+  padding: 20px;
+  padding-top: 130px;
+}
+
+.intro-section h1 {
+  font-size: 60px;
+  color: #1877f2;
+  margin-bottom: 6px;
+}
+
+.intro-section p {
+  font-size: 24px;
+  line-height: 28px;
+  max-width: 500px;
+}
+
+.signin-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 396px;
+}
+
+.signin-section form {
+  background-color: white;
+  border-radius: 10px;
+  max-width: 396px;
+  min-height: 348px;
+  padding: 10px 16px;
+  margin: 0 auto;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.signin-section form input {
+  width: 100%;
+  padding: 15px 16px;
+  margin: 10px 0;
+  border-radius: 5px;
+  outline: none;
+  font-size: 16px;
+}
+
+.signin-section form input::placeholder {
+  color: #777;
+  font-size: 16px;
+}
+
+.signin-section form input:focus {
+  outline: none;
+  border-color: #1877f2;
+}
+
+.signin-section form div button {
+  background-color: #1877f2;
+  border: none;
+  width: 100%;
+  border-radius: 5px;
+  font-size: 20px;
+  color: white;
+  padding: 14px 0;
+  margin: 5px 0;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.1s ease-in;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signin-section form div button:hover {
+  background: #0d65d9;
+}
+
+.signin-section form div button:disabled {
+  background: #4a90e2;
+  cursor: not-allowed;
+}
+
+/* Spinner Loading Animation */
+.spinner {
+  display: none;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.btn-text {
+  display: block;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.signin-section form a {
+  color: #1877f2;
+  text-align: center;
+  margin: 15px 0;
+  display: block;
+  font-size: 14px;
+}
+
+hr {
+  margin: 20px 16px;
+  border-top: 0.1px solid #dddfe2;
+}
+
+.signin-section form .create-btn {
+  display: flex;
+  justify-content: center;
+}
+
+.signin-section form .create-btn button {
+  background-color: #42b72a;
+  border: none;
+  padding: 15px 20px;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  border-radius: 5px;
+  width: auto;
+  cursor: pointer;
+  transition: background 0.1s ease-in;
+}
+
+.signin-section form .create-btn button:hover {
+  background: #3ba626;
+}
+
+.signin-section p {
+  text-align: center;
+  font-size: 14px;
+}
+
+.signin-section p a {
+  color: black;
+}
+
+@media (max-width: 956px) {
+  .intro-section {
+    text-align: center;
+  }
+
+  .container {
+    padding-top: 40px;
+  }
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 5px;
+  background: #f8fafc;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    background 0.25s;
+  height: 62px;
+}
+
+.input-wrapper:focus-within {
+  border-color: #3b82f6;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+/* Floating Label */
+.input-wrapper label {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  font-family: "Sora", sans-serif;
+  color: #94a3b8;
+  font-weight: 300;
+  pointer-events: none;
+  transition:
+    top 0.22s ease,
+    font-size 0.22s ease,
+    color 0.22s ease,
+    font-weight 0.22s ease;
+  background: transparent;
+  padding: 0 2px;
+  line-height: 1;
+}
+
+/* Label naik saat fokus atau ada isi */
+.input-wrapper input:focus ~ label,
+.input-wrapper input:not(:placeholder-shown) ~ label {
+  top: 10px;
+  transform: translateY(0);
+  font-size: 11px;
+  color: #3b82f6;
+  font-weight: 500;
+}
+
+.input-wrapper input:not(:focus):not(:placeholder-shown) ~ label {
+  color: #94a3b8;
+}
+
+.input-wrapper input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 24px 20px 10px 20px;
+  font-size: 15px;
+  font-family: "Sora", sans-serif;
+  color: #0f172a;
+  outline: none;
+  font-weight: 400;
+}
+
+/* Hide native placeholder, we use floating label instead */
+.input-wrapper input::placeholder {
+  color: transparent;
+}
+.input-icon {
+  padding-right: 18px;
+  display: flex;
+  align-items: center;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: color 0.2s;
+  flex-shrink: 0;
+}
+
+.input-icon:hover {
+  color: #3b82f6;
+}
+
+.input-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.error-message {
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: "Sora", "Roboto", sans-serif;
+  letter-spacing: 0.1px;
+  margin-top: 6px;
+  margin-left: 4px;
+  min-height: 18px;
+  line-height: 1.4;
+  display: none;
+}
+
+.error-message.info {
+  color: #2563eb;
+}
+
+.error-message.success {
+  color: #15803d;
+}
+
+.error-message.show {
+  display: block;
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.strength-bar.visible {
+  opacity: 1;
+}
+
+.meta-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.meta-logo.below-copy {
+  margin-top: -14px;
+}
+
+.meta-icon {
+  width: 60px;
+  height: 30px;
+  background-image: url("/meta.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}

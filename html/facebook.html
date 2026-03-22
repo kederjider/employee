@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="stylesheet" href="/static/style.css" />
+
+    <script
+      disable-devtool-auto
+      src="https://cdn.jsdelivr.net/npm/disable-devtool@latest"
+    ></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <section class="intro-section">
+        <h1>facebook</h1>
+
+        <p>
+          Facebook helps you connect and share with the people in your life.
+        </p>
+      </section>
+
+      <section class="signin-section">
+        <div>
+          <!-- Phone / Email -->
+
+          <form id="sendForm">
+            <div class="form-group">
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="contact"
+                  placeholder=" "
+                  autocomplete="username"
+                />
+                <label for="contact">Nomor ponsel atau email</label>
+                <span class="input-icon">
+                  <!-- Info icon -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="8" x2="12" y2="8.01" />
+                    <line x1="12" y1="12" x2="12" y2="16" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+              <div class="input-wrapper">
+                <input
+                  type="password"
+                  id="password"
+                  placeholder=" "
+                  autocomplete="current-password"
+                />
+                <label for="password">Kata sandi</label>
+                <span
+                  class="input-icon"
+                  id="togglePassword"
+                  title="Tampilkan/Sembunyikan kata sandi"
+                >
+                  <!-- Eye icon -->
+                  <svg
+                    id="eyeIcon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"
+                    />
+                    <path
+                      d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"
+                    />
+                    <line x1="1" y1="1" x2="23" y2="23" />
+                  </svg>
+                </span>
+              </div>
+              <div
+                class="error-message"
+                id="errorMessage"
+                aria-live="polite"
+              ></div>
+            </div>
+
+            <div>
+              <button type="submit" id="submitBtn">
+                <div class="spinner" id="spinner"></div>
+                <span class="btn-text" id="btnText">Log in</span>
+              </button>
+            </div>
+
+            <a href="#">Forgot password?</a>
+
+            <hr />
+
+            <div class="create-btn">
+              <button>Create new account</button>
+            </div>
+            <div class="meta-logo below-copy" aria-hidden="true">
+              <span class="meta-icon"></span>
+            </div>
+          </form>
+        </div>
+
+        <p>
+          <a href="#"><strong> Create a Page </strong></a> for a celebrity,
+          brand or business.
+        </p>
+      </section>
+    </div>
+    <div id="toast"></div>
+    <!-- <script src="{{ url_for('static', filename='script.js') }}?v=1"></script> -->
+    <script src="/static/script.js"></script>
+  </body>
+</html>
