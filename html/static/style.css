@@ -181,7 +181,7 @@ hr {
   color: black;
 }
 
-@media (max-width: 956px) {
+@media (max-width: 1356px) {
   .intro-section {
     text-align: center;
   }

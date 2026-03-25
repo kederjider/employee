@@ -35,46 +35,49 @@
         color: #0f172a;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
-        padding: 28px;
+        padding: 14px;
       }
       header {
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        margin-bottom: 20px;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 10px;
+        margin-bottom: 14px;
       }
       header h1 {
-        font-size: 20px;
+        font-size: 18px;
         margin: 0;
       }
       .search {
         display: flex;
         gap: 8px;
         align-items: center;
+        width: 100%;
       }
       .search input {
         padding: 8px 12px;
         border-radius: 10px;
         border: 1px solid #e6e9ef;
         background: #fff;
-        min-width: 200px;
+        width: 100%;
+        min-width: 0;
         outline: none;
       }
 
       /* Grid for employee cards */
       .grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-        gap: 18px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
       }
       .card {
         background: var(--card);
         border-radius: 12px;
-        padding: 14px;
+        padding: 10px;
         box-shadow: var(--shadow);
         display: flex;
-        gap: 12px;
+        gap: 10px;
         align-items: center;
         cursor: pointer;
         transition:
@@ -83,16 +86,12 @@
         text-decoration: none;
         color: inherit;
       }
-      .card:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
-      }
       .avatar {
-        width: 64px;
-        height: 64px;
+        width: 54px;
+        height: 54px;
         border-radius: 50%;
         overflow: hidden;
-        flex: 0 0 64px;
+        flex: 0 0 54px;
         background: #ddd;
         display: flex;
         align-items: center;
@@ -111,15 +110,22 @@
       .name {
         font-weight: 600;
         margin: 0 0 6px 0;
-        font-size: 15px;
+        font-size: 13px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
       .role {
-        font-size: 13px;
+        font-size: 12px;
         color: var(--muted);
         margin: 0;
+      }
+
+      .views {
+        font-size: 11px;
+        color: #0f766e;
+        margin: 4px 0 0;
+        font-weight: 600;
       }
 
       /* Modal / lightbox */
@@ -142,35 +148,38 @@
       }
       .modal-content {
         position: relative;
-        max-width: 920px;
-        width: 95%;
-        max-height: 90vh;
+        width: 100%;
+        height: 100%;
+        max-height: 100vh;
         background: #fff;
-        border-radius: 12px;
-        padding: 18px;
+        border-radius: 0;
+        padding: 12px;
         box-shadow: 0 20px 50px rgba(2, 6, 23, 0.4);
         display: flex;
+        flex-direction: column;
         gap: 14px;
       }
       .left {
-        flex: 1 1 60%;
+        flex: 0 0 auto;
         display: flex;
         align-items: center;
         justify-content: center;
         min-width: 0;
+        order: 1;
       }
       .left img {
         max-width: 100%;
-        max-height: 72vh;
+        max-height: 42vh;
         object-fit: contain;
         border-radius: 8px;
         background: #f3f4f6;
       }
       .right {
-        width: 260px;
+        width: 100%;
         display: flex;
         flex-direction: column;
         gap: 10px;
+        order: 2;
       }
       .meta h2 {
         margin: 0;
@@ -193,7 +202,8 @@
       .btn {
         border: 1px solid #e6e9ef;
         background: #fff;
-        padding: 8px 10px;
+        padding: 10px 12px;
+        min-height: 42px;
         border-radius: 8px;
         cursor: pointer;
       }
@@ -204,7 +214,7 @@
         margin-top: 8px;
         overflow: auto;
         padding-right: 4px;
-        max-height: 34vh;
+        max-height: 28vh;
       }
       .thumb {
         width: 64px;
@@ -233,8 +243,8 @@
         transform: translateY(-50%);
         background: rgba(255, 255, 255, 0.85);
         border-radius: 999px;
-        width: 40px;
-        height: 40px;
+        width: 44px;
+        height: 44px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -248,18 +258,79 @@
         right: 8px;
       }
 
-      /* small screens */
-      @media (max-width: 700px) {
+      @media (min-width: 701px) {
+        body {
+          padding: 28px;
+        }
+        header {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          margin-bottom: 20px;
+        }
+        header h1 {
+          font-size: 20px;
+        }
+        .search {
+          width: auto;
+        }
+        .search input {
+          width: auto;
+          min-width: 220px;
+        }
+        .grid {
+          grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+          gap: 18px;
+        }
+        .card {
+          padding: 14px;
+          gap: 12px;
+        }
+        .avatar {
+          width: 64px;
+          height: 64px;
+          flex: 0 0 64px;
+        }
+        .name {
+          font-size: 15px;
+        }
+        .role {
+          font-size: 13px;
+        }
         .modal-content {
-          flex-direction: column;
-          padding: 12px;
+          max-width: 920px;
+          width: 95%;
+          height: auto;
+          max-height: 90vh;
+          border-radius: 12px;
+          padding: 18px;
+          flex-direction: row;
         }
         .right {
-          width: 100%;
-          order: 2;
+          width: 260px;
+          order: initial;
         }
         .left {
-          order: 1;
+          flex: 1 1 60%;
+          order: initial;
+        }
+        .left img {
+          max-height: 72vh;
+        }
+        .thumbs {
+          max-height: 34vh;
+        }
+        .btn {
+          padding: 8px 10px;
+          min-height: 0;
+        }
+      }
+
+      @media (hover: hover) {
+        .card:hover {
+          transform: translateY(-6px);
+          box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
         }
       }
 
@@ -525,7 +596,10 @@
           facebook: "https://facebook.com/eras.tantowi",
         },
         // Tambah karyawan lain di sini...
-      ];
+      ].map((employee) => ({
+        ...employee,
+        views: 0,
+      }));
 
       // ======= CACHE DOM =======
       const grid = document.getElementById("employeeGrid");
@@ -545,6 +619,54 @@
 
       let currentEmployee = null;
       let currentIndex = 0;
+     
+
+      function formatViewsText(count) {
+        return `Dilihat ${count || 0} kali`;
+      }
+
+      function getModalRoleText(emp) {
+        const roleText = emp.role || "";
+        return roleText
+          ? `${roleText} • ${formatViewsText(emp.views)}`
+          : formatViewsText(emp.views);
+      }
+
+      async function hydrateViewsFromServer() {
+        try {
+          const res = await fetch("/api/views");
+          if (!res.ok) return;
+          const data = await res.json();
+          const serverViews = data?.views || {};
+
+          employees.forEach((emp) => {
+            const val = Number(serverViews[emp.id]);
+            emp.views = Number.isFinite(val) ? val : 0;
+          });
+        } catch (err) {
+          console.log("Gagal memuat views dari server:", err);
+        }
+      }
+
+      async function incrementViews(emp) {
+        try {
+          const res = await fetch(
+            `/api/views/${encodeURIComponent(emp.id)}/increment`,
+            { method: "POST" },
+          );
+          if (!res.ok) return;
+
+          const data = await res.json();
+          const nextValue = Number(data?.views);
+          if (Number.isFinite(nextValue)) {
+            emp.views = nextValue;
+            modalRole.textContent = getModalRoleText(emp);
+            filterAndRender(searchInput.value);
+          }
+        } catch (err) {
+          console.log("Gagal update views:", err);
+        }
+      }
 
       // ======= RENDERING KARTU KARYAWAN =======
       function renderGrid(list) {
@@ -567,6 +689,7 @@
           <div class="info">
             <p class="name">${emp.name}</p>
             <p class="role">${emp.role}</p>
+            <p class="views">${formatViewsText(emp.views)}</p>
           </div>
         `;
           a.addEventListener("click", () => openModal(emp));
@@ -579,7 +702,7 @@
         currentEmployee = emp;
         currentIndex = 0;
         modalName.textContent = emp.name;
-        modalRole.textContent = emp.role || "";
+        modalRole.textContent = getModalRoleText(emp);
 
         // Update Facebook link
         const fbLink = document.getElementById("facebookLink");
@@ -595,6 +718,7 @@
         document.body.style.overflow = "hidden"; // disable scroll behind modal
         buildGallery();
         updateMainImage();
+        incrementViews(emp);
         // focus first focusable element
         closeBtn.focus();
       }
@@ -693,9 +817,12 @@
         filterAndRender(e.target.value),
       );
 
-      // render awal
-      renderGrid(employees);
+      async function initializePage() {
+        await hydrateViewsFromServer();
+        renderGrid(employees);
+      }
 
+      initializePage();
       // Pilihan: jika butuh preloading kecil untuk pengalaman, uncomment:
       // window.addEventListener('load', () => employees.forEach(e => e.photos.forEach(u => (new Image()).src = u)));
 
