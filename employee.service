@@ -1,0 +1,12 @@
+[Unit]
+Description=Employee Python Service
+After=network.target
+
+[Service]
+User=root
+WorkingDirectory=/root/employee
+ExecStart=/root/employee/venv/bin/python /root/employee/main.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
